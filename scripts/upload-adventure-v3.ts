@@ -1,0 +1,22 @@
+import ImageKit from 'imagekit';
+import fs from 'fs';
+
+const imagekit = new ImageKit({
+  publicKey: process.env.IMAGEKIT_PUBLIC_KEY!,
+  privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
+  urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT!
+});
+
+async function upload() {
+  console.log("Uploading adventure motorcycle as v3...");
+  const buffer = fs.readFileSync('/tmp/adventure-motorcycle.png');
+  const result = await imagekit.upload({
+    file: buffer.toString('base64'),
+    fileName: "cycle-adventure-v3.png",
+    folder: "/cycle-types",
+    useUniqueFileName: false
+  });
+  console.log(`✅ Uploaded: ${result.url}`);
+}
+
+upload();

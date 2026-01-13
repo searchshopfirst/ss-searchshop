@@ -1,0 +1,94 @@
+Starting dealer import...
+Found 42382 dealer records
+Found 21200 already imported dealers
+Error importing dealer Auto Union, Ltd.: error: invalid input syntax for type numeric: "-95.476178,15"
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async importDealers (/home/runner/workspace/scripts/import-dealers.ts:198:7) {
+  length: 148,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: "unnamed portal parameter $32 = '...'",
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'numeric.c',
+  line: '800',
+  routine: 'numeric_in'
+}
+Imported 1000/42382 dealers...
+Imported 2000/42382 dealers...
+Imported 3000/42382 dealers...
+Imported 4000/42382 dealers...
+Imported 5000/42382 dealers...
+Imported 6000/42382 dealers...
+Imported 7000/42382 dealers...
+Imported 8000/42382 dealers...
+Error importing dealer Bill Alexander Toyota Scion: error: invalid input syntax for type numeric: "32.6684543,-114.6125824"
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async importDealers (/home/runner/workspace/scripts/import-dealers.ts:198:7) {
+  length: 158,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: "unnamed portal parameter $32 = '...'",
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'numeric.c',
+  line: '800',
+  routine: 'numeric_in'
+}
+Imported 9000/42382 dealers...
+Imported 10000/42382 dealers...
+Imported 11000/42382 dealers...
+Imported 12000/42382 dealers...
+Imported 13000/42382 dealers...
+Imported 14000/42382 dealers...
+Imported 15000/42382 dealers...
+Error importing dealer Adell Auto Center: error: invalid input syntax for type numeric: "43.61894."
+    at file:///home/runner/workspace/node_modules/@neondatabase/serverless/index.mjs:1345:74
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async importDealers (/home/runner/workspace/scripts/import-dealers.ts:198:7) {
+  length: 151,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: "unnamed portal parameter $31 = '...'",
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'numeric.c',
+  line: '7149',
+  routine: 'set_var_from_str'
+}
+Imported 16000/42382 dealers...
+Imported 17000/42382 dealers...
+Imported 18000/42382 dealers...
+Imported 19000/42382 dealers...
+
+Import complete!
+Successfully imported: 19500
+Skipped (already imported): 22879
+Errors: 3
+Import finished

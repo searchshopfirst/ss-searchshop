@@ -1,0 +1,21 @@
+# Next.js
+.next/
+out/
+dist/
+build/
+
+# Node
+node_modules/
+
+# Assets & uploads (keep OUT of git)
+attached_assets/
+server/image-cache/
+
+# Caches & logs
+.cache/
+tmp/
+logs/
+*.log
+
+# OS / Editor
+.DS_Store

@@ -1,0 +1,63 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["imagemagick", "ffmpeg"]
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "cd nextjs-app && npm run build"]
+run = ["sh", "-c", "cd nextjs-app && npm run start -- -p 5000"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[env]
+PORT = "5000"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd nextjs-app && npm run dev -- -p 5000"
+waitForPort = 5000
+
+[agent]
+integrations = [
+  "javascript_mem_db:1.0.0",
+  "javascript_database:1.0.0",
+  "resend:1.0.0",
+  "javascript_gemini_ai_integrations:1.0.0",
+  "javascript_stripe:1.0.0",
+  "javascript_openai_ai_integrations:1.0.0",
+]
+
+[userenv]
+
+[userenv.shared]
+IMAGEKIT_URL_TTL_SECONDS = "3600"
+IMAGEKIT_ALLOWED_IMAGE_HOSTS = "assets-cdn.interactcp.com,cdn.dealerspike.com,*.nirvc.com,images.unsplash.com,*.campersinn.com,*.elmontervsales.com,*.rvusa.com,*.lazydays.com,*.generalrv.com,*.funtown.com,*.rvconnection.com,*.rvtrader.com,*.grv-cdn.com,ik.imagekit.io,*.revver.com,cdpcdn.dx1app.com,via.placeholder.com"
+NEXT_PUBLIC_SENTRY_DSN = "https://a0be3434b5e38f284b726106c3d6fa07@o4510692364451840.ingest.us.sentry.io/4510692365500416"
+
+[userenv.development]
+CRM_API_KEY = "crm-dev-key-2024"
+NEXTAUTH_URL = "https://f8eecf73-97b7-4e43-bd83-a9baf776891d-00-3deo3wb3kjy06.picard.replit.dev"
+
+[userenv.production]
